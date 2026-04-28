@@ -1,0 +1,154 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: radial-gradient(circle at 20% 20%, #1b2435, #0b101a 65%);
+  color: #ebf0ff;
+}
+
+.app-shell {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.toolbar {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+button {
+  background: #182134;
+  border: 1px solid #2d3c59;
+  color: #d4e5ff;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+
+button:hover {
+  border-color: #64a2ff;
+  box-shadow: 0 0 0 1px #64a2ff44;
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.run-button {
+  position: absolute;
+  top: 16px;
+  right: 280px;
+  z-index: 20;
+  background: linear-gradient(135deg, #1c364f, #24567f);
+}
+
+.canvas-wrap {
+  width: calc(100% - 260px);
+  height: 100%;
+}
+
+.inspector {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 260px;
+  height: 100%;
+  padding: 20px;
+  border-left: 1px solid #29344e;
+  background: linear-gradient(180deg, #12192a, #0e1422);
+  z-index: 10;
+}
+
+.inspector.empty {
+  color: #9aa6c3;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.field input {
+  background: #11192c;
+  border: 1px solid #2d3c59;
+  border-radius: 8px;
+  color: #e8f4ff;
+  padding: 10px;
+}
+
+.sim-node {
+  min-width: 140px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid #334263;
+  background: linear-gradient(160deg, #1a2438, #121827);
+  box-shadow: 0 8px 22px #00000055;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.sim-node.is-selected {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px #7ce8ff, 0 14px 24px #00000066;
+}
+
+.sim-node__header {
+  font-size: 11px;
+  opacity: 0.8;
+  letter-spacing: 0.08em;
+}
+
+.sim-node__label {
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.sim-node__value {
+  margin-top: 8px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #9fffee;
+  animation: pulse 400ms ease;
+}
+
+.sim-node--stock .sim-node__value { color: #86d2ff; }
+.sim-node--flow .sim-node__value { color: #a7ff95; }
+.sim-node--variable .sim-node__value { color: #f6b6ff; }
+
+.sim-handle {
+  width: 10px;
+  height: 10px;
+  border: 1px solid #b2dbff;
+  background: #1a2b46;
+}
+
+.edge-active path {
+  filter: drop-shadow(0 0 6px #67f8d5);
+}
+
+@keyframes pulse {
+  from { transform: scale(1.02); }
+  to { transform: scale(1); }
+}
